@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>HisTutor | Materi Histogram</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', Arial, sans-serif;
+      background-image: url("bg.png");
+      background-size: 200px;
+      color: #333;
+    }
+    .gpa-data {
+      text-align: center;
+      word-spacing: 30px;
+      line-height: 2;
+      font-size: 17px;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 40px;
+      background: rgba(59, 89, 152, 0.9);
+      color: white;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    .logo { display:flex; align-items:center; gap:12px; }
+    .logo img { width:55px; height:55px; border-radius:50%; }
+    .logo span { font-size:22px; font-weight:700; letter-spacing:1px; }
+
+    nav ul { list-style:none; display:flex; gap:35px; margin:0; padding:0; }
+    nav ul li a {
+      text-decoration:none; color:white; font-size:16px; font-weight:500;
+      padding:6px 14px; border-radius:20px; transition:all .3s;
+    }
+    nav ul li a:hover, nav ul li a.active { background:#f1c40f; color:#2c3e50; }
+    section {
+      min-height: 80vh;
+      display:flex;
+      justify-content:center;
+      align-items:flex-start;
+      padding:40px 20px;
+      }
+      .content-box {
+        background: rgba(255,255,255,0.90);
+        border-radius: 20px;
+        padding: 40px;
+        max-width: 900px;
+        width: 100%;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+        text-align: left;
+      }
+      h1,h2 { color:#2c3e50; margin: 6px 0 18px; }
+      h1 span{ color:#3498db; }
+
+      input[type="number"], input[type="text"] {
+        width: 80px; padding:5px; margin:3px; border-radius:5px; border:1px solid #ccc; text-align:center;
+      }
+      table { width:100%; border-collapse:collapse; margin:15px 0; }
+      th,td { border:1px solid #ccc; padding:8px; text-align:center; }
+
+      .btn-tambah {
+        margin-top:10px; padding:8px 16px; background:#27ae60; color:white; border:none;
+        border-radius:8px; cursor:pointer; font-weight:700;
+      }
+      .btn-tambah:hover { background:#1e8449; }
+
+      .step {
+        display: grid;
+        grid-template-columns: 36px 1fr;
+        gap: 6px 12px;
+        align-items: start;
+        margin-bottom: 12px;
+      }
+      .step-label { font-weight:700; }
+      .step-title { font-weight:600; margin-bottom:6px; }
+
+      .fraction { display:inline-block; text-align:center; vertical-align:middle; margin-right:8px; }
+      .fraction .top { border-bottom:1px solid #000; display:block; padding:0 8px; }
+      .fraction .bottom { display:block; padding:2px 8px; }
+
+      .papan {
+        border:2px dashed #555; background:#fff; height:360px; margin:14px 0; border-radius:8px; position:relative;
+      }
+      .canvas-inner { width:100%; height:100%; display:block; }
+      .tools { margin:8px 0 12px; display:flex; gap:8px; align-items:center; }
+
+      /* popup */
+      .popup { display:none; position:fixed; bottom:80px; left:20px; background:white; padding:22px; border-radius:16px;
+        box-shadow:0 6px 20px rgba(0,0,0,0.15); width:320px; z-index:1000;
+      }
+      .popup button { width:100%; padding:10px; border:none; border-radius:10px; background:#3498db; color:white; margin:6px 0; cursor:pointer; font-weight:700; }
+      .popup .form-group { margin:10px 0; }
+      .popup input { width:100%; padding:8px; border-radius:8px; border:1px solid #ccc; }
+
+      #hasilPeriksa { margin-top:10px; font-weight:700; }
+
+      .floating-btn {
+        position:fixed; bottom:20px; left:20px;
+        background:#3498db; color:#fff; border-radius:50%;
+        width:55px; height:55px; display:flex; justify-content:center; align-items:center;
+        font-size:22px; cursor:pointer; box-shadow:0 4px 12px rgba(0,0,0,0.2); z-index:1000;
+      }
+    
+      .identitas {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+        margin-bottom: 35px;
+        padding: 25px 30px;
+        background: linear-gradient(135deg, #eef4ff, #ffffff);
+        border-radius: 18px;
+        border: 2px solid #3498db;
+        box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+      }
+
+      .row-identitas {
+        display: grid;
+        grid-template-columns: 180px 1fr;
+        align-items: center;
+        gap: 15px;
+      }
+
+      .row-identitas label {
+        font-size: 20px;
+        font-weight: 800;
+        color: #2c3e50;
+      }
+
+      .row-identitas input {
+        width: 100%;
+        font-size: 20px;
+        padding: 12px 15px;
+        border-radius: 12px;
+        border: 2px solid #3498db;
+        outline: none;
+        transition: 0.3s;
+        background: #fdfdfd;
+      }
+
+      .row-identitas input:focus {
+        border-color: #2c3e50;
+        box-shadow: 0 0 8px rgba(52,152,219,0.3);
+      }
+
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <img src="logo.png" alt="HisTutor Logo">
+      <span>HisTutor</span>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="index.html" >Beranda</a></li>
+        <li><a href="Ayo 1.html"class="active">Ayo Eksplorasi 1</a></li>
+        <li><a href="Ayo 2.html">Ayo Eksplorasi 2</a></li>
+        <li><a href="menggambar.html">Tutor Gambar</a></li>
+        <li><a href="latihan.html">Evaluasi</a></li>
+      </ul>
+    </nav>
+  </header>
+  <section>
+
+    <div class="content-box">
+      <div class="identitas">
+  <div class="row-identitas">
+    <label>Nama Siswa</label>
+    <input type="text" id="namaSiswa" placeholder="Masukkan nama lengkap">
+  </div>
+
+  <div class="row-identitas">
+    <label>Kelas</label>
+    <input type="text" id="kelasSiswa" placeholder="Contoh: X-1">
+  </div>
+</div>
+      <h1>KEGIATAN <span>EKSPLORASI</span></h1>
+      <p style="text-align: justify;"> Pada hari Senin, guru olahraga di kelas X SMAN Malang mengadakan kegiatan pemeriksaan kebugaran siswa. Salah satu aspek yang diukur adalah tinggi badan untuk mengetahui keseimbangan gizi dan postur tubuh siswa.
+Berikut hasil pengukuran tinggi badan seluruh siswa kelas X (dalam cm): </p>
+      <p class="gpa-data">178 181 165 172 148 178 </p>
+      <p class="gpa-data">155 171 161 167 162 171 </p>
+      <p class="gpa-data">160 153 150 180 156 163 </p>
+      <p class="gpa-data">155 160 152 156 182 149 </p>
+      <p class="gpa-data">170 178 155 178 165 155 </p>
+      <p>Buat histogram untuk memudahkan membaca data tinggi badan dari siswa kelas X SMAN MALANG.</p>
+
+      <h2>Langkah 1: Membuat Tabel Distribusi Frekuensi</h2>
+
+      <!-- a -->
+      <div class="step">
+        <div class="step-label">a.</div>
+        <div>
+          <div class="step-title">Menentukan Jangkauan (R)</div>
+          <div>
+            R = X<sub>maks</sub> – X<sub>min</sub> =
+            <input type="number" id="xmax" placeholder="Xmax"> –
+            <input type="number" id="xmin" placeholder="Xmin"> =
+            <input type="number" id="r_val" placeholder="R">
+          </div>
+        </div>
+      </div>
+
+      <!-- b -->
+      <div class="step">
+        <div class="step-label">b.</div>
+        <div>
+          <div class="step-title">Menentukan Banyak Kelas (k)</div>
+          <div class="indent">
+            Banyak data (n) = <input type="number" id="n_val" placeholder="n">
+          </div>
+          <div class="indent" style="margin-top:6px;">
+            k = 1 + 3.3 × log n = 1 + 3.3 × log
+            <input type="number" id="n_val2" placeholder="n"> =
+            <input type="number" id="k_val" placeholder="k">
+          </div>
+          <div class="indent" style="margin-top:6px;">
+            Nilai k dibulatkan menjadi <input type="number" id="k_round" placeholder="k bulat">
+          </div>
+        </div>
+      </div>
+
+      <!-- c -->
+      <div class="step">
+        <div class="step-label">c.</div>
+        <div>
+          <div class="step-title">Menentukan Panjang Kelas (p)</div>
+          <div class="indent">
+            p = <span class="fraction"><span class="top">R</span><span class="bottom">k</span></span>
+            = <input type="number" placeholder="R"> ÷ <input type="number" placeholder="k">
+            = <input type="number" placeholder="p">
+          </div>
+          <div class="indent" style="margin-top:6px;">
+            Nilai p dibulatkan ke atas menjadi <input type="number" id="p_round" placeholder="p bulat">
+          </div>
+        </div>
+      </div>
+
+      <!-- d -->
+      <div class="step">
+        <div class="step-label">d.</div>
+        <div>
+          <div class="step-title">Menentukan Interval Kelas</div>
+          <div class="indent">Interval kelas ke-1:</div>
+          <div class="indent" style="margin-top:6px;">
+            Bb₁ = X<sub>min</sub> = <input type="number" placeholder="Bb1">
+          </div>
+          <div class="indent" style="margin-top:6px;">
+            Ba₁ = Bb₁ + p – 1= <input type="number" placeholder="Bb1"> + <input type="number" placeholder="p"> - 1 = <input type="number" placeholder="Ba1">
+          </div>
+          <div class="indent" style="margin-top:6px;">
+            Bb₂ = Ba₁ + 1 = <input type="number" placeholder="Ba1"> + 1 = <input type="number" placeholder="Bb2">
+          </div>
+          <div class="indent" style="margin-top:6px;">
+            Ba₂ = Bb₂ + p – 1= <input type="number" placeholder="Bb2"> + <input type="number" placeholder="p"> - 1= <input type="number" placeholder="Ba2">
+          </div>
+        </div>
+      </div>
+
+      <!-- e -->
+      <div class="step">
+        <div class="step-label">e.</div>
+        <div>
+          <div class="step-title">Menentukan Tepi-tepi Kelas</div>
+          <div class="indent">Tepi-tepi kelas ke-1:</div>
+          <div class="indent" style="margin-top:6px;">
+            Tb₁ = Bb₁ – <span class="fraction"><span class="top">(Bb₂ – Ba₁)</span><span class="bottom">2</span></span> 
+            = <input type="number" placeholder="Bb1"> – <span class="fraction"><span class="top"><input type="number" placeholder="(Bb₂-Ba₁)"></span><span class="bottom">2</span></span> = <input type="number" placeholder="Tb1">
+            
+          </div>
+          <div class="indent" style="margin-top:6px;">
+            Ta₁ = Ba₁ + <span class="fraction"><span class="top">(Bb₂ – Ba₁)</span><span class="bottom">2</span></span> 
+            = <input type="number" placeholder="Ba1"> + <span class="fraction"><span class="top"><input type="number" placeholder="(Bb₂-Ba₁)"></span><span class="bottom">2</span></span> =         = <input type="number" placeholder="Ta1">
+          </div>
+        </div>
+      </div>
+
+      <!-- f -->
+      <div class="step">
+        <div class="step-label">f.</div>
+        <div>
+          <div class="step-title">Menyusun Tabel Distribusi Frekuensi</div>
+        </div>
+      </div>
+
+      <h3>Tabel Distribusi Frekuensi</h3>
+      <table id="dataTable">
+        <tr>
+          <th>Interval Kelas (Bbᵢ – Baᵢ)</th>
+          <th>Tepi Kelas (Tbᵢ – Taᵢ)</th>
+          <th>Frekuensi</th>
+        </tr>
+        <tr>
+          <td><input type="text" placeholder="Bb1 - ba1"></td>
+          <td><input type="text" placeholder="Tb1 - Ta1"></td>
+          <td><input type="number" min="0" placeholder="0"></td>
+        </tr>
+      </table>
+      <button class="btn-tambah" onclick="tambahBaris()">+ Tambah Baris</button>
+
+      <div style="margin-top:20px;">
+        <button class="btn-tambah" style="background:#e67e22;" onclick="periksaData()">✔ Periksa</button>
+        <div id="hasilPeriksa" style="margin-top:10px; font-weight:bold;"></div>
+      </div>
+
+      <h2 style="margin-top:22px;">Langkah 2: Membuat Histogram</h2>
+      <ol>
+        <li>Menggambar sumbu mendatar dan sumbu tegak.</li>
+        <li>Membagi kedua sumbu dengan skala yang sama pada setiap sumbu.</li>
+        <li>Membuat skala angka yang memuat seluruh frekuensi pada sumbu tegak.</li>
+        <li>Meletakkan tepi interval pada sumbu mendatar.</li>
+        <li>Menggambar persegi panjang setiap interval kelas setinggi frekuensinya.</li>
+      </ol>
+
+      <div class="tools">
+        <button class="btn-tambah" onclick="clearCanvas()">🧹 Bersihkan Papan</button>
+        <button class="btn-tambah" onclick="mode='free'">✏️ Coretan</button>
+        <button class="btn-tambah" onclick="mode='line'">📏 Garis Lurus</button>
+        <label style="margin-left:8px;">Warna: 
+          <select id="penColor" onchange="changeColor(this.value)">
+            <option value="#000000">Hitam</option>
+            <option value="#c0392b">Merah</option>
+            <option value="#2980b9">Biru</option>
+            <option value="#27ae60">Hijau</option>
+          </select>
+        </label>
+        <label style="margin-left:12px;">Ketebalan:
+          <select id="penWidth" onchange="changeWidth(this.value)">
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="5">5</option>
+            <option value="8">8</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="papan">
+        <canvas id="drawingBoard" class="canvas-inner"></canvas>
+      </div>
+      <div style="margin-top:25px; text-align:center;">
+  <button class="btn-tambah" style="background:#8e44ad;" onclick="simpanPDF()">
+    💾 Simpan Hasil ke PDF
+  </button>
+</div>
+
+    </div>
+   
+
+  </section>
+
+  <div class="floating-btn" id="chatBtn">📊</div>
+  <div class="popup" id="popup">
+    <h3>Pilih Konversi</h3>
+    <button onclick="showForm('batasToTepi')">Batas interval → Tepi interval</button>
+    <button onclick="showForm('tepiToBatas')">Tepi interval → Batas interval</button>
+
+    <div id="formBatasTepi" style="display:none;">
+      <div class="form-group">
+        <label>Batas Bawah Interval:</label>
+        <input type="number" step="0.01" id="batasBawah">
+      </div>
+      <div class="form-group">
+        <label>Batas Atas Interval:</label>
+        <input type="number" step="0.01" id="batasAtas">
+      </div>
+      <button onclick="hitungTepi()">Hitung</button>
+      <div class="result" id="hasilTepi"></div>
+    </div>
+
+    <div id="formTepiBatas" style="display:none;">
+      <div class="form-group">
+        <label>Tepi Bawah Interval:</label>
+        <input type="number" step="0.01" id="tepiBawah">
+      </div>
+      <div class="form-group">
+        <label>Tepi Atas Interval:</label>
+        <input type="number" step="0.01" id="tepiAtas">
+      </div>
+      <button onclick="hitungBatas()">Hitung</button>
+      <div class="result" id="hasilBatas"></div>
+    </div>
+  </div>
+
+  <script>
+    const chatBtn = document.getElementById("chatBtn");
+    const popup = document.getElementById("popup");
+    chatBtn.addEventListener("click", () => {
+      popup.style.display = popup.style.display === "block" ? "none" : "block";
+    });
+    function showForm(type) {
+      document.getElementById("formBatasTepi").style.display = "none";
+      document.getElementById("formTepiBatas").style.display = "none";
+      if (type === "batasToTepi") document.getElementById("formBatasTepi").style.display = "block";
+      else document.getElementById("formTepiBatas").style.display = "block";
+    }
+    function hitungTepi() {
+      const bawah = parseFloat(document.getElementById("batasBawah").value);
+      const atas = parseFloat(document.getElementById("batasAtas").value);
+      if (isNaN(bawah) || isNaN(atas)) { document.getElementById("hasilTepi").innerText = "Isi nilai dulu"; return; }
+      let step = ((bawah*10)%10!==0 && (bawah*10)%10!==5) ? 0.05 : 0.5;
+      const tepiBawah = bawah - step, tepiAtas = atas + step;
+      document.getElementById("hasilTepi").innerText = `Tepi bawah = ${tepiBawah}, Tepi atas = ${tepiAtas}`;
+    }
+    function hitungBatas() {
+      const bawah = parseFloat(document.getElementById("tepiBawah").value);
+      const atas = parseFloat(document.getElementById("tepiAtas").value);
+      if (isNaN(bawah) || isNaN(atas)) { document.getElementById("hasilBatas").innerText = "Isi nilai dulu"; return; }
+      let step = ((bawah*10)%10!==0 && (bawah*10)%10!==5) ? 0.05 : 0.5;
+      const batasBawah = bawah + step, batasAtas = atas - step;
+      document.getElementById("hasilBatas").innerText = `Batas bawah = ${batasBawah}, Batas atas = ${batasAtas}`;
+    }
+
+function tambahBaris() {
+  const table = document.getElementById("dataTable");
+  const row = table.insertRow(-1);
+
+  row.innerHTML = `
+    <td><input type="text" placeholder="Bb - Ba"></td>
+    <td><input type="text" placeholder="Tb - Ta"></td>
+    <td><input type="number" min="0" placeholder="0"></td>
+  `;
+}
+
+const DATA = [178,181,165,172,148,178,
+              155,171,161,167,162,171,
+              160,153,150,180,156,163,
+              155,160,152,156,182,149,
+              170,178,155,178,165,155];
+
+const XMAX = Math.max(...DATA);
+const XMIN = Math.min(...DATA);
+const R = XMAX - XMIN;
+const N = DATA.length;
+
+const K = Math.round(1 + 3.3 * Math.log10(N));
+const P = Math.ceil(R / K);
+
+// Interval pertama
+const Bb1 = XMIN;
+const Ba1 = Bb1 + P - 1;
+const Bb2 = Ba1 + 1;
+const Ba2 = Bb2 + P - 1;
+
+// Tepi kelas
+const Tb1 = Bb1 - 0.5;
+const Ta1 = Ba1 + 0.5;
+
+
+function tambahBaris() {
+  const table = document.getElementById("dataTable");
+  const row = table.insertRow(-1);
+  row.innerHTML = `
+    <td><input type="text" placeholder="B - A"></td>
+    <td><input type="text" placeholder="Tb - Ta"></td>
+    <td><input type="number" min="0" placeholder="0"></td>
+  `;
+}
+
+function periksaData() {
+
+  const hasil = document.getElementById("hasilPeriksa");
+  let pesan = "";
+
+  const xmax = parseFloat(document.getElementById("xmax").value);
+  const xmin = parseFloat(document.getElementById("xmin").value);
+  const r = parseFloat(document.getElementById("r_val").value);
+  const n = parseFloat(document.getElementById("n_val").value);
+  const k = parseFloat(document.getElementById("k_round").value);
+  const p = parseFloat(document.getElementById("p_round").value);
+
+  const bb1 = parseFloat(document.querySelector('input[placeholder="Bb1"]').value);
+  const ba1 = parseFloat(document.querySelector('input[placeholder="Ba1"]').value);
+  const bb2 = parseFloat(document.querySelector('input[placeholder="Bb2"]').value);
+  const ba2 = parseFloat(document.querySelector('input[placeholder="Ba2"]').value);
+  const tb1 = parseFloat(document.querySelector('input[placeholder="Tb1"]').value);
+  const ta1 = parseFloat(document.querySelector('input[placeholder="Ta1"]').value);
+
+  function salah(teks, rumus){
+    return `<span style="color:red;">❌ ${teks}</span><br>
+            <span style="color:#2980b9;">📘 ${rumus}</span><br><br>`;
+  }
+
+  if (xmax !== XMAX)
+    pesan += salah("Xmax salah.",
+      "Rumus: Xmax = nilai tertinggi pada data.");
+
+  if (xmin !== XMIN)
+    pesan += salah("Xmin salah.",
+      "Rumus: Xmin = nilai terendah pada data.");
+
+  if (r !== R)
+    pesan += salah("Jangkauan (R) salah.",
+      "R = Xmax − Xmin");
+
+  if (n !== N)
+    pesan += salah("Banyak data (n) salah.",
+      "n = jumlah seluruh data");
+
+  if (k !== K)
+    pesan += salah("Banyak kelas (k) salah.",
+      "k = 1 + 3.3 log n (dibulatkan)");
+
+  if (p !== P)
+    pesan += salah("Panjang kelas (p) salah.",
+      "p = R / k (dibulatkan ke atas)");
+
+  if (bb1 !== Bb1)
+    pesan += salah("Bb₁ salah.",
+      "Bb₁ = Xmin");
+
+  if (Math.abs(ba1 - Ba1) > 1)
+    pesan += salah("Ba₁ salah.",
+      "Ba₁ = Bb₁ + p − 1");
+
+  if (Math.abs(bb2 - Bb2) > 1)
+    pesan += salah("Bb₂ salah.",
+      "Bb₂ = Ba₁ + 1");
+
+  if (Math.abs(ba2 - Ba2) > 1)
+    pesan += salah("Ba₂ salah.",
+      "Ba₂ = Bb₂ + p − 1");
+
+  if (Math.abs(tb1 - Tb1) > 1)
+    pesan += salah("Tb₁ salah.",
+      "Tb₁ = Bb₁ − 0.5");
+
+  if (Math.abs(ta1 - Ta1) > 1)
+    pesan += salah("Ta₁ salah.",
+      "Ta₁ = Ba₁ + 0.5");
+
+const rows = document.querySelectorAll("#dataTable tr");
+let totalFrekuensi = 0;
+
+for (let i = 1; i < rows.length; i++) {
+
+  const intervalInput = rows[i].cells[0].querySelector("input").value.trim();
+  const tepiInput = rows[i].cells[1].querySelector("input").value.trim();
+  const frekInput = parseInt(rows[i].cells[2].querySelector("input").value);
+
+  if (!intervalInput || !tepiInput || isNaN(frekInput)) {
+    pesan += salah(
+      "Tabel distribusi belum lengkap.",
+      "Isi interval kelas, tepi kelas, dan frekuensi."
+    );
+    continue;
+  }
+
+  const Bb_i = XMIN + (i-1)*P;
+  const Ba_i = Bb_i + P - 0.01;
+  const Tb_i = Bb_i - 0.5;
+  const Ta_i = Ba_i + 0.5;
+
+  const intervalBenar = `${Bb_i} - ${Ba_i.toFixed(2)}`;
+  const tepiBenar = `${Tb_i} - ${Ta_i.toFixed(2)}`;
+
+  if (intervalInput !== intervalBenar) {
+    pesan += salah(
+      `Interval kelas ke-${i} salah.`,
+      "Rumus: Bbᵢ = Xmin + (i−1)p dan Baᵢ = Bbᵢ + p − 0.01"
+    );
+  }
+
+  if (tepiInput !== tepiBenar) {
+    pesan += salah(
+      `Tepi kelas ke-${i} salah.`,
+      "Rumus: Tbᵢ = Bbᵢ − 0.5 dan Taᵢ = Baᵢ + 0.5"
+    );
+  }
+
+  const frekBenar = DATA.filter(x => x >= Bb_i && x <= Ba_i).length;
+
+  if (frekInput !== frekBenar) {
+    pesan += salah(
+      `Frekuensi kelas ke-${i} salah.`,
+      "Hitung banyak data yang berada pada interval tersebut."
+    );
+  }
+
+  totalFrekuensi += frekInput;
+}
+
+if (totalFrekuensi !== N) {
+  pesan += salah(
+    "Total frekuensi tidak sama dengan n.",
+    "Jumlah seluruh frekuensi harus sama dengan banyak data."
+  );
+}
+
+
+  if (pesan === "") {
+    hasil.innerHTML = "<span style='color:green;'>✅ Semua langkah sudah benar!</span>";
+  } else {
+    hasil.innerHTML = pesan;
+  }
+}
+
+const canvas = document.getElementById("drawingBoard");
+const ctx = canvas.getContext("2d");
+
+function resizeCanvas() {
+  canvas.width = canvas.parentElement.clientWidth;
+  canvas.height = canvas.parentElement.clientHeight;
+}
+resizeCanvas();
+window.addEventListener("resize", resizeCanvas);
+
+let isDrawing = false;
+let penColor = "#000000";
+let penWidth = 2;
+let mode = "free"; // free atau line
+let startX = 0;
+let startY = 0;
+canvas.addEventListener("mousedown", (e) => {
+  isDrawing = true;
+
+  if(mode === "line"){
+    startX = e.offsetX;
+    startY = e.offsetY;
+  } else {
+    ctx.beginPath();
+    ctx.moveTo(e.offsetX, e.offsetY);
+  }
+});
+
+canvas.addEventListener("mouseup", (e) => {
+
+  if(mode === "line" && isDrawing){
+    ctx.beginPath();
+    ctx.lineWidth = penWidth;
+    ctx.strokeStyle = penColor;
+    ctx.moveTo(startX, startY);
+    ctx.lineTo(e.offsetX, e.offsetY);
+    ctx.stroke();
+  }
+
+  isDrawing = false;
+});
+
+canvas.addEventListener("mousemove", (e) => {
+  if (!isDrawing || mode !== "free") return;
+
+  ctx.lineWidth = penWidth;
+  ctx.lineCap = "round";
+  ctx.strokeStyle = penColor;
+
+  ctx.lineTo(e.offsetX, e.offsetY);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(e.offsetX, e.offsetY);
+});
+
+function clearCanvas() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+}
+
+function changeColor(color) {
+  penColor = color;
+}
+
+function changeWidth(width) {
+  penWidth = width;
+}
+
+async function simpanPDF() {
+
+  const { jsPDF } = window.jspdf;
+
+  const element = document.querySelector(".content-box"); // ✅ PERBAIKAN DI SINI
+
+  if (!element) {
+    alert("Area tidak ditemukan!");
+    return;
+  }
+
+  const canvas = await html2canvas(element, {
+    scale: 2,
+    useCORS: true,
+    backgroundColor: "#ffffff"
+  });
+
+  const imgData = canvas.toDataURL("image/png");
+
+  const pdf = new jsPDF("p", "mm", "a4");
+
+  const imgWidth = 210;
+  const pageHeight = 297;
+
+  const imgHeight = canvas.height * imgWidth / canvas.width;
+
+  let heightLeft = imgHeight;
+  let position = 0;
+
+  pdf.addImage(imgData, "PNG", 0, position, imgWidth, imgHeight);
+  heightLeft -= pageHeight;
+
+  while (heightLeft > 0) {
+    position = heightLeft - imgHeight;
+    pdf.addPage();
+    pdf.addImage(imgData, "PNG", 0, position, imgWidth, imgHeight);
+    heightLeft -= pageHeight;
+  }
+
+  pdf.save("Hasil_Pengerjaan_Siswa.pdf");
+}
+
+</script>
+
+  </script>
+
+</body>
+</html>

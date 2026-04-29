@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>HisTutor | Evaluasi Histogram</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', Arial, sans-serif;
+      background-image: url("bg.png");
+      background-size: 200px;
+      color: #333;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 40px;
+      background: rgba(59, 89, 152, 0.9);
+      color: white;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .logo img {
+      width: 55px;
+      height: 55px;
+      border-radius: 50%;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 35px;
+      margin: 0;
+      padding: 0;
+    }
+    nav ul li a {
+      text-decoration: none;
+      color: white;
+      font-size: 16px;
+      font-weight: 500;
+      padding: 6px 14px;
+      border-radius: 20px;
+      transition: 0.3s;
+    }
+    nav ul li a:hover,
+    nav ul li a.active {
+      background: #f1c40f;
+      color: #2c3e50;
+    }
+    section {
+      min-height: 80vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 40px 20px;
+    }
+    .content-box {
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 20px;
+      padding: 40px;
+      max-width: 1000px;
+      width: 100%;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+      backdrop-filter: blur(6px);
+    }
+    h1, h2, h3 {
+      color: #2c3e50;
+    }
+    .name-box input {
+      padding: 10px;
+      width: 100%;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+      margin-bottom: 20px;
+    }
+    .option {
+      display: block;
+      margin: 8px 0 8px 20px;
+    }
+    .submit-btn {
+      margin-top: 30px;
+      width: 100%;
+      padding: 14px;
+      background: #3498db;
+      color: white;
+      font-size: 18px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .submit-btn:hover {
+      background: #2980b9;
+    }
+    #notif {
+      display: none;
+      margin-top: 20px;
+      padding: 15px;
+      background: #d4edda;
+      color: #155724;
+      border-radius: 10px;
+      font-weight: bold;
+    }
+    .floating-btn {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      background: #3498db;
+      color: white;
+      padding: 18px;
+      border-radius: 50%;
+      font-size: 22px;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      transition: 0.3s;
+      z-index: 1000;
+    }
+    .floating-btn:hover {
+      background: #2980b9;
+      transform: scale(1.1);
+    }
+    .popup {
+      display: none;
+      position: fixed;
+      bottom: 80px;
+      left: 20px;
+      background: white;
+      padding: 22px;
+      border-radius: 16px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+      width: 320px;
+      z-index: 1000;
+    }
+    .popup button {
+      width: 100%;
+      padding: 10px;
+      border: none;
+      border-radius: 10px;
+      background: #3498db;
+      color: white;
+      margin: 6px 0;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .popup input {
+      width: 100%;
+      padding: 8px;
+      margin: 5px 0;
+    }
+    .result {
+      margin-top: 10px;
+      font-weight: bold;
+    }
+    input[type="file"] {
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <img src="logo.png" alt="HisTutor Logo">
+      <span>HisTutor</span>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Beranda</a></li>
+        <li><a href="Ayo 1.html">Ayo Eksplorasi 1</a></li>
+        <li><a href="Ayo 2.html">Ayo Eksplorasi 2</a></li>
+        <li><a href="menggambar.html">Tutor Gambar</a></li>
+        <li><a href="latihan.html" class="active">Evaluasi</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- CONTENT -->
+  <section>
+    <div class="content-box">
+      <h1 style="text-align:center;">Evaluasi Materi Histogram</h1>
+
+      <h3>Petunjuk Pengerjaan</h3>
+      <ol>
+        <li>Isi nama siswa terlebih dahulu.</li>
+        <li>Jawab soal pilihan ganda langsung pada halaman ini.</li>
+        <li>Pengerjaan semuanya menggunakan cara dan dikumpulkan dengan format pdf.</li>
+        <li>Upload file PDF jawaban pada bagian bawah.</li>
+        <li>Klik tombol submit setelah selesai.</li>
+      </ol>
+      <div class="name-box">
+        <label>Nama Siswa:</label>
+        <input type="text" id="namaSiswa" placeholder="Masukkan nama...">
+      </div>
+
+      
+
+      <h2>A. Pilihan Ganda</h2>
+
+      <p style="text-align: justify;"><b>1. Data berikut menunjukkan prevalensi stunting pada balita berdasarkan kelompok usia pada tahun 2023. 
+        Data tersebut disajikan dalam bentuk tabel distribusi yang memuat interval usia dan persentase pada setiap kelompok usia. Perhatikan tabel dari data berikut</b></p>
+        <img class="img-center" src="no1.png" style="width:300px;"><br>
+      <p><b>   Hubungan yang tepat antara kolom A, B, dan C pada tabel tersebut adalah …</b></p>
+      <label class="option"><input type="radio" name="q1"> A = batas kelas, B = tepi kelas, C = frekuensi</label>
+      <label class="option"><input type="radio" name="q1"> A = tepi kelas, B = batas kelas, C = frekuensi</label>
+      <label class="option"><input type="radio" name="q1"> A = frekuensi, B = batas kelas, C = tepi kelas</label>
+      <label class="option"><input type="radio" name="q1"> A = tepi kelas, B = frekuensi, C = batas kelas</label>
+      <label class="option"><input type="radio" name="q1"> A = batas kelas, B = frekuensi, C = tepi kelas</label>
+
+      <br>
+
+      <p><b>2. Data Tingkat Pengangguran Terbuka (TPT) pada salah satu provinsi di Indonesia per 2021 dibulatkan sampai sepersepuluhan terdekat sebagai berikut.</b></p>
+      <img class="img-center" src="no2.png" style="width:300px;"><br>
+      <p><b>   Sajian histogram dari data di atas yang benar adalah…</b></p>
+      <label class="option"><input type="radio" name="q2"> A<img class="img-center" src="2a.png" style="width:500px;"></label>
+      <label class="option"><input type="radio" name="q2"> B<img class="img-center" src="2b.png" style="width:500px;"></label>
+      <label class="option"><input type="radio" name="q2"> C<img class="img-center" src="2c.png" style="width:500px;"></label>
+      <label class="option"><input type="radio" name="q2"> D<img class="img-center" src="2d.png" style="width:500px;"></label>
+      <label class="option"><input type="radio" name="q2"> E<img class="img-center" src="2e.png" style="width:500px;"></label>
+
+      <br>
+
+      <p><b>3. Perhatikan histogram berikut yang menunjukkan distribusi nilai ulangan matematika siswa.</b></p>
+      <img class="img-center" src="no3.png" style="width:500px;"><br>
+      <p><b>   Tentukan batas kelas (interval kelas) dari batang tersebut.</b></p>
+      <label class="option"><input type="radio" name="q3"> A<img class="img-center" src="3a.png" style="width:300px;"></label>
+      <label class="option"><input type="radio" name="q3"> B<img class="img-center" src="3b.png" style="width:300px;"></label>
+      <label class="option"><input type="radio" name="q3"> C<img class="img-center" src="3c.png" style="width:300px;"></label>
+      <label class="option"><input type="radio" name="q3"> D<img class="img-center" src="3d.png" style="width:300px;"></label>
+      <label class="option"><input type="radio" name="q3"> E<img class="img-center" src="3e.png" style="width:300px;"></label>
+
+      <hr><br>
+
+      <h2>B. Soal Esai</h2>
+
+      <p style="text-align: justify;"><b>4. Ibu Dona adalah guru matematika di salah satu SMA. Beliau menyajikan hasil ulangan 40 siswa dalam tiga histogram yang berbeda.</b></p>
+      <img class="img-center" src="no4.png" style="width:500px;"><br>
+      <p style="text-align: justify;"><b>Bandingkan ketiga interval histogram tersebut. Manakah yang paling tepat digunakan Ibu Dona untuk melihat penyebaran nilai secara rinci? Berikan penjelasan mendalam dengan meninjau kelebihan dan kekurangan dari masing-masing histogram tersebut.</b></p>
+
+      <p style="text-align: justify;"><b>5.Di sebuah perumahan, dilakukan pencatatan rata rata penggunaan air (m<sup>3</sup>) rumah tangga per hari. Data tersebut disajikan dalam histogram berikut.</b></p>
+      <img class="img-center" src="no5.png" style="width:500px;"><br>  
+      <p style="text-align: justify;"><b>Setelah mengamati histogram tersebut, beberapa penduduk di perumahan itu memberikan pendapat sebagai berikit.<br>
+	          - Pak Budi mengatakan bahwa penggunaan air paling banyak per harinya terjadi pada interval 6-10 m<sup>3</sup><br>
+	          - Bu Citra mengatakan bahwa jumlah rumah dengan penggunaan air 15-20 m<sup>3</sup> adalah 7<br>
+	          - Pak Andi mengatakan bahwa jumlah rumah yang menggunakan air kurang dari 10 m<sup>3</sup> adalah 17<br>
+	          - Bu Dina mengatakan bahwa jumlah rumah dengan penggunaan air 26-30 m<sup>3</sup> adalah 3<br>
+	          - Pak Ryan mengatakan bahwa jumlah rumah dengan penggunaan air 5-20 m<sup>3</sup> adalah 28<br>
+            Tentukan pendapat mana yang benar dan salah, serta berikan alasan</b></p>
+      
+      <p style="text-align: justify;"><b>6.Buatlah tabel distribusi frekuensi dan histogram dari salah satu data pengecekan medis siswa berikut. Kamu dapat menggunakan berbagai cara dalam menentukan interval kelas (misalnya berdasarkan rumus tertentu atau pertimbangan sendiri). Jelaskan langkah-langkah dan alasan yang kamu gunakan.</b></p>
+      <img class="img-center" src="6a.png" style="width:500px;"><br>
+      <img class="img-center" src="6b.png" style="width:500px;"><br>
+      <h3>Upload Jawaban PDF</h3>
+      <input type="file" id="pdfJawaban" accept="application/pdf">
+
+      <button class="submit-btn" onclick="submitJawaban()">Submit Jawaban</button>
+
+      <div id="notif">
+        Jawaban berhasil dikirim. Terima kasih sudah mengerjakan.
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FLOATING BUTTON -->
+  <div class="floating-btn" id="chatBtn">📊</div>
+
+  <!-- POPUP -->
+  <div class="popup" id="popup">
+    <h3>Pilih Konversi</h3>
+
+    <button onclick="showForm('batasToTepi')">Batas interval → Tepi interval</button>
+    <button onclick="showForm('tepiToBatas')">Tepi interval → Batas interval</button>
+
+    <div id="formBatasTepi" style="display:none;">
+      <label>Batas Bawah:</label>
+      <input type="number" step="0.01" id="batasBawah">
+
+      <label>Batas Atas:</label>
+      <input type="number" step="0.01" id="batasAtas">
+
+
+      <button onclick="hitungTepi()">Hitung</button>
+      <div class="result" id="hasilTepi"></div>
+    </div>
+
+    <div id="formTepiBatas" style="display:none;">
+      <label>Tepi Bawah:</label>
+      <input type="number" step="0.01" id="tepiBawah">
+
+      <label>Tepi Atas:</label>
+      <input type="number" step="0.01" id="tepiAtas">
+
+      <button onclick="hitungBatas()">Hitung</button>
+      <div class="result" id="hasilBatas"></div>
+    </div>
+  </div>
+
+<script>
+
+async function submitJawaban() {
+  let nama = document.getElementById("namaSiswa").value;
+  let fileInput = document.getElementById("pdfJawaban");
+
+  if (nama.trim() === "") {
+    alert("Nama siswa harus diisi!");
+    return;
+  }
+
+  if (fileInput.files.length === 0) {
+    alert("Upload PDF dulu!");
+    return;
+  }
+
+  let file = fileInput.files[0];
+
+  // Validasi ukuran maksimal 5 MB
+  if (file.size > 5 * 1024 * 1024) {
+    alert("Ukuran file terlalu besar (maks 5 MB)!");
+    return;
+  }
+
+  // Validasi tipe file
+  if (file.type !== "application/pdf") {
+    alert("Hanya file PDF yang diperbolehkan!");
+    return;
+  }
+
+  let reader = new FileReader();
+  reader.readAsDataURL(file);
+
+  reader.onload = async function () {
+    let base64 = reader.result.split(",")[1];
+    let safeFileName = nama.replace(/[^a-zA-Z0-9]/g, "_") + "_" + file.name;
+
+    let data = {
+      nama: nama,
+      file: base64,
+      fileName: safeFileName,
+      mimeType: file.type
+    };
+
+    try {
+      let res = await fetch("https://script.google.com/macros/s/AKfycby7IYykqldbxGsPHBzsJQnxTdDnusBbqUhfVnTZTiDMhlkEYznyA9o2jYwxPGeBtAG6lQ/exec", {
+        method: "POST",
+        mode: "cors",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data)
+      });
+
+      if (!res.ok) {
+        throw new Error(`HTTP ${res.status}: ${res.statusText}`);
+      }
+
+      let result = await res.json();
+      if (result.status === "success") {
+        alert("Berhasil upload!\nLink: " + result.url);
+        document.getElementById("notif").style.display = "block";
+      } else {
+        alert("Gagal: " + (result.message || "Unknown error"));
+      }
+    } catch (err) {
+      console.error(err);
+      alert("Error koneksi atau server:\n" + err.message);
+    }
+  };
+
+  reader.onerror = function() {
+    alert("Gagal membaca file PDF");
+  };
+} // <--- PENTING: TUTUP FUNGSI submitJawaban DENGAN KURUNG INI
+
+// ===================== FUNGSI KONVERSI UNTUK POPUP =====================
+function showForm(type) {
+  document.getElementById("formBatasTepi").style.display = "none";
+  document.getElementById("formTepiBatas").style.display = "none";
+
+  if (type === "batasToTepi") {
+    document.getElementById("formBatasTepi").style.display = "block";
+  } else {
+    document.getElementById("formTepiBatas").style.display = "block";
+  }
+}
+
+function hitungTepi() {
+  const bawah = parseFloat(document.getElementById("batasBawah").value);
+  const atas = parseFloat(document.getElementById("batasAtas").value);
+
+  if (isNaN(bawah) || isNaN(atas)) {
+    document.getElementById("hasilTepi").innerText = "Harap isi semua nilai!";
+    return;
+  }
+
+  document.getElementById("hasilTepi").innerText =
+    `Tepi bawah = ${bawah - 0.5}, Tepi atas = ${atas + 0.5}`;
+}
+
+function hitungBatas() {
+  const bawah = parseFloat(document.getElementById("tepiBawah").value);
+  const atas = parseFloat(document.getElementById("tepiAtas").value);
+
+  if (isNaN(bawah) || isNaN(atas)) {
+    document.getElementById("hasilBatas").innerText = "Harap isi semua nilai!";
+    return;
+  }
+
+  document.getElementById("hasilBatas").innerText =
+    `Batas bawah = ${bawah + 0.5}, Batas atas = ${atas - 0.5}`;
+}
+
+document.getElementById("chatBtn").addEventListener("click", function() {
+  let popup = document.getElementById("popup");
+  if (popup.style.display === "none" || popup.style.display === "") {
+    popup.style.display = "block";
+  } else {
+    popup.style.display = "none";
+  }
+});
+</script>
+
+</body>
+</html>

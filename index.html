@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HisTutor | Beranda</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', Arial, sans-serif;
+      background-image: url("bg.png"); 
+      background-size: 200px;
+      color: #333;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 40px;
+      background: rgba(59, 89, 152, 0.9);
+      color: white;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .logo img {
+      width: 55px;
+      height: 55px;
+      border-radius: 50%;
+    }
+    .logo span {
+      font-size: 22px;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+    .fraction {
+    display: inline-block;
+    text-align: center;
+    vertical-align: middle;
+    color: #333 !important;
+    }
+    .fraction .top {
+        display: block;
+        border-bottom: 1px solid black;
+        color: #333 !important;
+        padding: 0 4px;
+    }
+    .fraction .bottom {
+        display: block;
+        color: #333 !important;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 35px;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: white;
+      font-size: 16px;
+      font-weight: 500;
+      padding: 6px 14px;
+      border-radius: 20px;
+      transition: all 0.3s ease;
+    }
+
+    nav ul li a:hover,
+    nav ul li a.active {
+      background: #f1c40f;
+      color: #2c3e50;
+    }
+
+    /* Section wrapper = papan putih */
+    section {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 10px 20px;
+    }
+
+    .content-box {
+      background: rgba(255, 255, 255, 0.85);
+      border-radius: 20px;
+      padding: 40px;
+      max-width: 800px;
+      width: 100%;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+      text-align: center;
+      backdrop-filter: blur(6px);
+    }
+   .content-box.materi {
+    text-align: left;
+    font-size: 22px;
+    line-height: 1.8;
+    }
+
+    section {
+    padding: 5px 5px; 
+    }
+    .content-box.materi {
+    text-align: left;
+    }
+
+  .content-box.materi p,
+  .content-box.materi ul,
+  .content-box.materi ol,
+  .content-box.materi h2,
+  .content-box.materi h3 {
+    margin-left: 0;
+    padding-left: 0;
+  }
+
+  section {
+    padding: 20px 20px;
+  }
+    .content-box h1 {
+      font-size: 42px;
+      margin-bottom: 18px;
+      font-weight: 700;
+      color: #2c3e50;
+    }
+
+    .content-box span {
+      color: #3498db;
+    }
+
+    .content-box p {
+      font-size: 18px;
+      color: #555;
+      line-height: 1.6;
+    }
+
+    /* Floating Button & Popup */
+    .floating-btn {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      background: #3498db;
+      color: white;
+      padding: 18px;
+      border-radius: 50%;
+      font-size: 22px;
+      cursor: pointer;
+      z-index: 1000;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      transition: 0.3s;
+    }
+    .floating-btn:hover {
+      background: #2980b9;
+      transform: scale(1.1);
+    }
+
+    .popup {
+      display: none;
+      position: fixed;
+      bottom: 80px;
+      left: 20px;
+      background: white;
+      padding: 20px;
+      border-radius: 16px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+      width: 320px;
+      z-index: 1000;
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(20px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    .popup h3 {
+      margin-top: 0;
+      font-size: 18px;
+      margin-bottom: 10px;
+    }
+
+    .popup button {
+      width: 100%;
+      padding: 10px;
+      border: none;
+      border-radius: 10px;
+      background: #3498db;
+      color: white;
+      margin: 6px 0;
+      cursor: pointer;
+      font-weight: bold;
+      transition: all 0.3s;
+    }
+
+    .popup button:hover {
+      background: #2980b9;
+    }
+    .popup .form-group {
+      margin: 10px 0;
+    }
+    .popup input {
+      width: 100%;
+      padding: 8px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+    .result {
+      margin-top: 10px;
+      font-weight: 500;
+      color: #2c3e50;
+    }
+    .overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.55);
+      backdrop-filter: blur(8px);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 2000;
+    }
+    .modal {
+      background: linear-gradient(135deg, #e8d5c4, #d8c3a5);
+      padding: 40px;
+      border-radius: 20px;
+      width: 85%;
+      max-width: 750px;
+      text-align: center;
+      position: relative;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+      animation: fadeUp 0.4s ease;
+    }
+    @keyframes fadeUp {
+      from {opacity: 0; transform: translateY(40px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+    .modal h3 {
+      font-size: 26px;
+      margin-bottom: 10px;
+    }
+    .modal p {
+      font-size: 18px;
+    }
+    .close {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      background: #444;
+      color: white;
+      border-radius: 50%;
+      padding: 6px 12px;
+      cursor: pointer;
+    }
+    .slide { display: none; }
+    .slide.active { display: block; }
+    .nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: #3b5998;
+      color: white;
+      padding: 12px 16px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 18px;
+      transition: 0.3s;
+    }
+    .nav:hover {
+      background: #2c3e50;
+      transform: translateY(-50%) scale(1.1);
+    }
+    .prev { left: -30px; }
+    .next { right: -30px; }
+    .slide img {
+      width: 40%;
+      border-radius: 10px;
+      margin: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+    .taukah-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #f1c40f, #f39c12);
+      color: #2c3e50;
+      padding: 10px 18px;
+      font-size: 16px;
+      font-weight: 600;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+      transition: all 0.3s ease;
+    }
+    .taukah-btn:hover {
+      transform: translateY(-2px) scale(1.05);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.25);
+    }
+    .taukah-btn::before {
+      content: "💡";
+      font-size: 18px;
+    }
+    .gpa-data {
+      text-align: center;
+      word-spacing: 30px;
+      line-height: 2;
+      font-size: 17px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <header>
+    <div class="logo">
+      <img src="logo.png" alt="HisTutor Logo">
+      <span>HisTutor</span>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="index.html" class="active">Beranda</a></li>
+        <li><a href="Ayo 1.html">Ayo Eksplorasi 1</a></li>
+        <li><a href="Ayo 2.html">Ayo Eksplorasi 2</a></li>
+        <li><a href="menggambar.html">Tutor Gambar</a></li>
+        <li><a href="latihan.html">Evaluasi</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero / Beranda -->
+  <section>
+    <div class="content-box">
+      <h1>Selamat Datang di <span>HisTutor</span></h1>
+      <p>Belajar Histogram jadi lebih santai, mudah, dan interaktif! </p>
+    </div>
+  </section>
+  <section>
+    <div class="content-box materi">
+      <h1 style="text-align:center;">Coba Perhatikan</h1>
+    <div style="text-align:right; margin-bottom:10px;"></div>
+    <p><b>Perhatikan data berikut (nilai ulangan siswa): </b></p>
+    <p class="gpa-data">19 42 18 43 30 20 36 42 40 26 </p>
+    <p class="gpa-data">33 16 27 56 17 22 26 27 24 28</p>
+    <p class="gpa-data">61 62 25 45 50 22 28 28 21 35 </p>
+    <p class="gpa-data">31 30 31 41 62 37 51 42 25 27 </p>
+    <p class="gpa-data">34 41 27 26 19 42 64 16 18 55</p>
+    <p><b>Coba pikirkan:</b></p>
+    <p>Bagaimana cara menyajikan data tersebut agar lebih sederhana dan dapat menunjukkan sebaran data dengan jelas?</p>
+    </ul>
+    <p><i>Untuk menjawab pertanyaan tersebut, pelajari materi berikut.</i></p>
+    </section>
+<section>
+  <div class="content-box materi">
+    <div style="display:flex; justify-content:flex-end; margin-bottom:15px;">
+  <button class="taukah-btn" onclick="openModal()">
+    Taukah Kamu?
+  </button>
+</div>
+    <h1 style="text-align:center;">Materi</h1>
+    <div style="text-align:right; margin-bottom:10px;"></div>
+    <p style="text-align: justify;">
+      Di bangku SMP, kamu telah mempelajari cara menginterpretasikan dan menyajikan data tunggal dalam bentuk
+      tabel distribusi frekuensi dan diagram. Pada bagian ini kamu akan mempelajari penyajian data pada data kelompok.
+    </p>
+    <br>
+
+    <!-- A -->
+    <h2 style="margin: 0; padding: 0;">A. Menggambar Histogram</h2>
+    <p class="indent" style="text-align: justify;"> Histogram adalah penyajian data kuantitatif dalam bentuk batang. Jika data yang tersaji masih data tunggal dan belum berbentuk data kelompok maka perlu melakukan beberapa langkah dasar berikut.
+    </p>
+
+    <h3 style="margin: 0 0 5px 0;">Tabel Distribusi Frekuensi Data Kelompok</h3>
+
+    <p><b>Menentukan Jangkauan (R)</b><br>
+    R = X<sub>maks</sub> − X<sub>min</sub><br>
+
+    <p><b>Menentukan Banyak Kelas (k)</b><br>
+    k = 1 + 3,3 log(n)</p>
+
+    <p><b>Menentukan Panjang Kelas (p)</b><br>
+    p = <span class="fraction"><span class="top">R</span><span class="bottom">k</span></span><br>
+    nilai p dibulatkan ke atas</p>
+
+    <p><b>Menentukan Interval Kelas</b><br>
+    Bb<sub>i</sub> = X<sub>min</sub><br>
+    Ba <sub>i</sub> = Bb₁ + p – a</p>
+
+    <p><b>Menentukan Tepi Interval</b><br>
+    Tb<sub>i</sub> = Bb<sub>i</sub> – <span class="fraction"><span class="top">a</span><span class="bottom">2</span></span><br>
+    Ta<sub>i</sub> = Ba<sub>i</sub> + <span class="fraction"><span class="top">a</span><span class="bottom">2</span></span></p><br>
+
+    <p><b>Keterangan Simbol</b><br>
+    R   = Jangkauan<br>
+    X<sub>min </sub>  = Data terendah<br>
+    X<sub>maks</sub>  =Data tertinggi<br>
+    k   = banyak kelas/interval<br>
+    n   = banyak data<br>
+    p   = banyak kelas/interval<br>
+    i   = interval ke-i<br>
+    Bb<sub>i</sub>  = Batas bawah interval ke-i<br>
+    Ba<sub>i</sub>  = Batas atas interval ke-i<br>
+    Tb<sub>i</sub>  = Tepi bawah interval ke-i<br>
+    Ta<sub>i</sub>  = Tepi atas interval ke-i<br>
+    a   = ketelitian (1 untuk data bilangan bulat;0,5 untuk bilangan desimal dengan 1 angka dibelakang koma dll)<br>
+    a   = <span class="fraction"><span class="top">(Bb<sub>i+1</sub> – Ba<sub>i</sub>)</span><span class="bottom">2</span></span> </p>
+    
+    <b style="text-align:center;">Video Tutorial:</b><br>
+    <img class="img-center" src="barcode_tabel.png" style="width:120px;"><br>
+    <a class="img-center" href="https://bit.ly/Unsur-unsurTabelDistribusi">https://bit.ly/Unsur-unsurTabelDistribusi</a>
+    <br>
+
+    <!-- B -->
+    <h2 style="margin: 0; padding: 0;">B. Bagian-bagian Histogram</h2>
+    <p>Histogram terdiri dari:<br>
+    1. Sumbu mendatar: interval kelas/tepi kelas<br>
+    2. Sumbu tegak: frekuensi<br>
+    <b>Catatan : Batang saling berimpit, lebar sama</b></p>
+    <img class="img-center" src="gambar_histogram.png" style="width:85%; border-radius:10px;"><br>
+    
+    <!-- C -->
+    <h2 style="margin: 0; padding: 0;">C. Langkah-langkah Menggambar Histogram</h2>
+
+    
+      <p>1. Membuat tabel distribusi frekuensi <br>
+         2. Menggambar sumbu X dan Y<br>
+         3. Menentukan skala<br>
+         4. Meletakkan interval kelas pada sumbu mendatar<br>
+         5. Menggambar batang histogram sesuai frekuensi<br></p>
+    <b>Video Menggambar Histogram:</b><br>
+    <img class="img-center" src="barcode_histogram.png" style="width:120px;"><br>
+    <a  class="img-center" href="https://bit.ly/MenggambarHistogram">https://bit.ly/MenggambarHistogram</a>
+    <br>
+  </div>
+</section>
+
+  <div class="floating-btn" id="chatBtn">📊</div>
+  <div class="popup" id="popup">
+    <h3>Konversi Interval</h3>
+    <button onclick="showForm('batasToTepi')">Batas interval → Tepi interval</button>
+    <button onclick="showForm('tepiToBatas')">Tepi interval → Batas interval</button>
+    <div id="formBatasTepi" style="display:none;">
+      <div class="form-group">
+        <label>Batas Bawah Interval:</label>
+        <input type="number" step="0.01" id="batasBawah">
+      </div>
+      <div class="form-group">
+        <label>Batas Atas Interval:</label>
+        <input type="number" step="0.01" id="batasAtas">
+      </div>
+      <button onclick="hitungTepi()">Hitung</button>
+      <div class="result" id="hasilTepi"></div>
+    </div>
+    <div id="formTepiBatas" style="display:none;">
+      <div class="form-group">
+        <label>Tepi Bawah Interval:</label>
+        <input type="number" step="0.01" id="tepiBawah">
+      </div>
+      <div class="form-group">
+        <label>Tepi Atas Interval:</label>
+        <input type="number" step="0.01" id="tepiAtas">
+      </div>
+      <button onclick="hitungBatas()">Hitung</button>
+      <div class="result" id="hasilBatas"></div>
+    </div>
+  </div>
+  <div class="overlay" id="overlay">
+  <div class="modal">
+
+    <div class="close" onclick="closeModal()">✖</div>
+    <div class="slide active">
+  <h3>💡 Taukah kamu?</h3>
+  <p><b>Apa perbedaan dari diagram batang dan histogram?</b></p>
+
+  <div style="display:flex; justify-content:center; gap:40px; flex-wrap:wrap; margin-top:20px;">
+
+    <!-- Histogram -->
+    <div style="display:flex; flex-direction:column; align-items:center; width:260px;">
+      <div style="
+        background:#3b5998;
+        color:white;
+        padding:6px 15px;
+        border-radius:20px;
+        font-size:14px;
+        margin-bottom:10px;">
+        Diagram Batang
+      </div>
+      <img src="diagram_batang.png" style="width:100%;">
+    </div>
+
+    <div style="display:flex; flex-direction:column; align-items:center; width:260px;">
+      <div style="
+        background:#3b5998;
+        color:white;
+        padding:6px 15px;
+        border-radius:20px;
+        font-size:14px;
+        margin-bottom:10px;">
+        Histogram
+      </div>
+      <img src="gambar_histogram1.png" style="width:90%;">
+    </div>
+  </div>
+  <div class="nav next" onclick="next()">➜</div>
+</div>
+    <div class="slide">
+      <h3>Diagram Batang</h3>
+      <p>
+        Diagram batang digunakan untuk menyajikan <b>data kategori (diskrit)</b>.<br><br>
+        Ciri-cirinya:
+        <br>• Batang <b>berjarak atau terpisah</b>
+        <br>• Digunakan untuk membandingkan kategori
+      </p>
+
+      <img src="diagram_batang.png" style="width:40%;">
+      <div class="nav prev" onclick="prev()">⬅</div>
+      <div class="nav next" onclick="next()">➜</div>
+    </div>
+
+    <div class="slide">
+      <h3>Histogram</h3>
+      <p>
+        Histogram digunakan untuk menyajikan <b>data kontinu</b>.<br><br>
+        Ciri-cirinya:
+        <br>• Batang <b>berdempetan (tidak ada jarak)</b>
+        <br>• Menunjukkan distribusi data atau data kelompok</b>
+        <br>• Data berbentuk nominal atau angka
+      </p>
+      <img src="gambar_histogram1.png" style="width:30%;">
+      <div class="nav prev" onclick="prev()">⬅</div>
+    </div>
+
+  </div>
+</div>
+  <script>
+    const chatBtn = document.getElementById("chatBtn");
+    const popup = document.getElementById("popup");
+
+    chatBtn.addEventListener("click", () => {
+      popup.style.display = popup.style.display === "block" ? "none" : "block";
+    });
+
+    function showForm(type) {
+      document.getElementById("formBatasTepi").style.display = "none";
+      document.getElementById("formTepiBatas").style.display = "none";
+      if (type === "batasToTepi") {
+        document.getElementById("formBatasTepi").style.display = "block";
+      } else {
+        document.getElementById("formTepiBatas").style.display = "block";
+      }
+    }
+
+    function hitungTepi() {
+      const bawah = parseFloat(document.getElementById("batasBawah").value);
+      const atas = parseFloat(document.getElementById("batasAtas").value);
+      if (isNaN(bawah) || isNaN(atas)) {
+        document.getElementById("hasilTepi").innerText = "Mohon isi semua nilai!";
+        return;
+      }
+      let step = ((bawah*10)%10!==0 && (bawah*10)%10!==5) ? 0.05 : 0.5;
+      const tepiBawah = bawah - step;
+      const tepiAtas = atas + step;
+      document.getElementById("hasilTepi").innerText =
+        `Tepi bawah = ${tepiBawah}, Tepi atas = ${tepiAtas}`;
+    }
+
+    function hitungBatas() {
+      const bawah = parseFloat(document.getElementById("tepiBawah").value);
+      const atas = parseFloat(document.getElementById("tepiAtas").value);
+      if (isNaN(bawah) || isNaN(atas)) {
+        document.getElementById("hasilBatas").innerText = "Mohon isi semua nilai!";
+        return;
+      }
+      let step = ((bawah*10)%10!==0 && (bawah*10)%10!==5) ? 0.05 : 0.5;
+      const batasBawah = bawah + step;
+      const batasAtas = atas - step;
+      document.getElementById("hasilBatas").innerText =
+        `Batas bawah = ${batasBawah}, Batas atas = ${batasAtas}`;
+    }
+    let indexSlide = 0;
+const slides = document.querySelectorAll(".slide");
+
+function openModal() {
+  document.getElementById("overlay").style.display = "flex";
+  showSlide(indexSlide);
+}
+
+function closeModal() {
+  document.getElementById("overlay").style.display = "none";
+}
+
+function showSlide(n) {
+  slides.forEach(s => s.classList.remove("active"));
+  slides[n].classList.add("active");
+}
+
+function next() {
+  indexSlide++;
+  if (indexSlide >= slides.length) indexSlide = 0;
+  showSlide(indexSlide);
+}
+
+function prev() {
+  indexSlide--;
+  if (indexSlide < 0) indexSlide = slides.length - 1;
+  showSlide(indexSlide);
+}
+  </script>
+</body>
+</html>

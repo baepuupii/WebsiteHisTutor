@@ -1,0 +1,393 @@
+<!DOCTYPE html> 
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HisTutor | Tutor Menggambar Histogram</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+  body {
+    margin: 0;
+    font-family: 'Poppins', Arial, sans-serif;
+    background-image: url("bg.png");
+    background-size: 200px;
+    color: #333;
+  }
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 40px;
+    background: rgba(59, 89, 152, 0.9);
+    color: white;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .logo img { width: 55px; height: 55px; border-radius: 50%; }
+  .logo span { font-size: 22px; font-weight: bold; letter-spacing: 1px; }
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 35px;
+    margin: 0;
+    padding: 0;
+  }
+  nav ul li a {
+    text-decoration: none;
+    color: white;
+    font-size: 16px;
+    font-weight: 500;
+    padding: 6px 14px;
+    border-radius: 20px;
+    transition: all 0.3s ease;
+  }
+  nav ul li a:hover, nav ul li a.active {
+    background: #f1c40f;
+    color: #2c3e50;
+  }
+  section {
+    min-height: 80vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 40px 20px;
+  }
+  .content-box {
+    background: rgba(255,255,255,0.85);
+    border-radius: 20px;
+    padding: 40px;
+    max-width: 900px;
+    width: 100%;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    text-align: center;
+    backdrop-filter: blur(6px);
+  }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 20px 0;
+  }
+  th, td {
+    border: 1px solid #999;
+    padding: 8px;
+    text-align: center;
+  }
+  input[type="number"] {
+    width: 70px;
+    padding: 4px 6px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    text-align: center;
+  }
+  .btn-group button {
+    margin: 5px;
+    padding: 8px 14px;
+    border: none;
+    background: #3498db;
+    color: white;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.3s;
+  }
+  .btn-group button:hover { background: #2980b9; }
+  canvas { margin-top: 20px; }
+
+  /* Floating Button & Popup */
+  .floating-btn {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    background: #3498db;
+    color: white;
+    padding: 18px;
+    border-radius: 50%;
+    font-size: 22px;
+    cursor: pointer;
+    z-index: 1000;
+  }
+  .popup {
+    display: none;
+    position: fixed;
+    bottom: 80px;
+    left: 20px;
+    background: white;
+    padding: 20px;
+    border-radius: 16px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+    width: 300px;
+    z-index: 1000;
+  }
+  .popup .form-group { margin: 10px 0; }
+  .popup input { width: 100%; padding: 6px; border-radius: 6px; border: 1px solid #ccc; }
+  .popup button { width: 100%; padding: 8px; margin: 5px 0; border: none; border-radius: 8px; background: #3498db; color: white; cursor: pointer; }
+  .popup button:hover { background: #2980b9; }
+  .result { font-weight: 500; margin-top: 8px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <img src="logo.png" alt="HisTutor Logo">
+    <span>HisTutor</span>
+  </div>
+  <nav>
+    <ul>
+      <li><a href="index.html">Beranda</a></li>
+        <li><a href="Ayo 1.html">Ayo Eksplorasi 1</a></li>
+        <li><a href="Ayo 2.html">Ayo Eksplorasi 2</a></li>
+        <li><a href="menggambar.html"class="active">Tutor Gambar</a></li>
+        <li><a href="latihan.html">Evaluasi</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section>
+  <div class="content-box">
+    <h1>Tutor Menggambar Histogram</h1>
+    <p>Masukkan batas interval dan frekuensi, lalu lihat tabel distribusi serta histogram yang terbentuk.</p>
+
+    <table id="inputTable">
+      <tr><th>Batas Interval</th><th>Frekuensi</th></tr>
+      <tr>
+        <td><input type="number" class="bawah"> - <input type="number" class="atas"></td>
+        <td><input type="number" class="freq"></td>
+      </tr>
+    </table>
+
+    <div class="btn-group">
+      <button onclick="addRow()">Tambah Baris</button>
+      <button onclick="generateHistogram()">Buat Distribusi & Histogram</button>
+      <button onclick="resetAll()">Reset</button>
+    </div>
+
+    <div id="outputTable"></div>
+    <canvas id="histogramChart" width="600" height="400"></canvas>
+  </div>
+</section>
+
+<!-- Floating Button -->
+<div class="floating-btn" id="chatBtn">📊</div>
+
+<!-- Popup -->
+<div class="popup" id="popup">
+  <h3>Pilih Konversi</h3>
+  <button onclick="showForm('batasToTepi')">Batas interval → Tepi interval</button>
+  <button onclick="showForm('tepiToBatas')">Tepi interval → Batas interval</button>
+
+  <div id="formBatasTepi" style="display:none;">
+    <div class="form-group">
+      <label>Batas Bawah Interval:</label>
+      <input type="number" step="0.01" id="batasBawah">
+    </div>
+    <div class="form-group">
+      <label>Batas Atas Interval:</label>
+      <input type="number" step="0.01" id="batasAtas">
+    </div>
+    <button onclick="hitungTepi()">Hitung</button>
+    <div class="result" id="hasilTepi"></div>
+  </div>
+
+  <div id="formTepiBatas" style="display:none;">
+    <div class="form-group">
+      <label>Tepi Bawah Interval:</label>
+      <input type="number" step="0.01" id="tepiBawah">
+    </div>
+    <div class="form-group">
+      <label>Tepi Atas Interval:</label>
+      <input type="number" step="0.01" id="tepiAtas">
+    </div>
+    <button onclick="hitungBatas()">Hitung</button>
+    <div class="result" id="hasilBatas"></div>
+  </div>
+</div>
+
+<script>
+const chatBtn=document.getElementById("chatBtn");
+const popup=document.getElementById("popup");
+chatBtn.addEventListener("click",()=>{popup.style.display=popup.style.display==="block"?"none":"block";});
+
+function showForm(type){
+  document.getElementById("formBatasTepi").style.display="none";
+  document.getElementById("formTepiBatas").style.display="none";
+  if(type==="batasToTepi") document.getElementById("formBatasTepi").style.display="block";
+  else document.getElementById("formTepiBatas").style.display="block";
+}
+
+// konversi
+function hitungTepi(){
+  const bawah=parseFloat(document.getElementById("batasBawah").value);
+  const atas=parseFloat(document.getElementById("batasAtas").value);
+  if(isNaN(bawah)||isNaN(atas)){document.getElementById("hasilTepi").innerText="Mohon isi semua nilai!"; return;}
+  let step=(bawah%1!==0||atas%1!==0)?0.05:0.5;
+  const tepiBawah=bawah-step, tepiAtas=atas+step;
+  document.getElementById("hasilTepi").innerText=`Tepi bawah = ${tepiBawah}, Tepi atas = ${tepiAtas}`;
+}
+function hitungBatas(){
+  const bawah=parseFloat(document.getElementById("tepiBawah").value);
+  const atas=parseFloat(document.getElementById("tepiAtas").value);
+  if(isNaN(bawah)||isNaN(atas)){document.getElementById("hasilBatas").innerText="Mohon isi semua nilai!"; return;}
+  let step=(bawah%1!==0||atas%1!==0)?0.05:0.5;
+  const batasBawah=bawah+step, batasAtas=atas-step;
+  const lebarKelas= tepiAtas - tepiBawah;
+  document.getElementById("hasilBatas").innerText=`Batas bawah = ${batasBawah}, Batas atas = ${batasAtas}`;
+}
+
+let chart=null;
+function addRow(){
+  const table=document.getElementById("inputTable");
+  const row=table.insertRow();
+  row.insertCell(0).innerHTML='<input type="number" class="bawah"> - <input type="number" class="atas">';
+  row.insertCell(1).innerHTML='<input type="number" class="freq">';
+}
+
+function generateHistogram() {
+
+  const bawahElems=document.querySelectorAll(".bawah");
+  const atasElems=document.querySelectorAll(".atas");
+  const freqElems=document.querySelectorAll(".freq");
+
+  let dataHistogram=[];
+  let semuaX=[];
+  let outputHTML="<h3>Tabel Distribusi</h3><table><tr><th>Batas Interval</th><th>Tepi Interval</th><th>Frekuensi</th></tr>";
+
+  for(let i=0;i<bawahElems.length;i++){
+
+  const b=parseFloat(bawahElems[i].value);
+  const a=parseFloat(atasElems[i].value);
+  const f=parseFloat(freqElems[i].value);
+
+  if(isNaN(b)||isNaN(a)||isNaN(f)) continue;
+
+  // tentukan step
+  let step=(b%1!==0||a%1!==0)?0.05:0.5;
+
+  // hitung tepi
+  const tepiBawah=b-step;
+  const tepiAtas=a+step;
+
+  const lebarKelas = dataHistogram.length > 0 
+  ? (semuaX[1] - semuaX[0]) 
+  : 1;
+
+  const titikTengah= (tepiAtas+tepiBawah)/2;
+  dataHistogram.push({
+   tepiBawah: tepiBawah,
+   tepiAtas: tepiAtas,
+   y: f
+});
+
+  semuaX.push(tepiBawah);
+  semuaX.push(tepiAtas);
+
+  outputHTML+=`<tr>
+    <td>${b} - ${a}</td>
+    <td>${tepiBawah} - ${tepiAtas}</td>
+    <td>${f}</td>
+  </tr>`;
+}
+// urutkan dan hilangkan duplikat tepi interval
+semuaX = [...new Set(semuaX)].sort((a,b)=>a-b);
+  outputHTML+="</table>";
+  document.getElementById("outputTable").innerHTML=outputHTML;
+
+  if(semuaX.length===0) return;
+
+const semuaFrekuensi = dataHistogram.map(d => d.y);
+const maxY = Math.max(...semuaFrekuensi);
+
+const minX=Math.min(...semuaX);
+const maxX=Math.max(...semuaX);
+
+
+  const ctx=document.getElementById("histogramChart").getContext("2d");
+  if(chart) chart.destroy();
+
+  chart = new Chart(ctx, {
+  type: 'scatter',
+  data: {
+    datasets: [{
+      label: 'Histogram',
+      data: dataHistogram
+    }]
+  },
+  options: {
+    plugins: {
+      legend: { display: false }
+    },
+    scales: {
+      x: {
+  type: 'linear',
+  min: semuaX[0],
+  max: semuaX[semuaX.length-1],
+  afterBuildTicks: (axis) => {
+    axis.ticks = semuaX.map(v => ({value: v}));
+  },
+  title: {
+    display: true,
+    text: 'Tepi Interval'
+  }
+},
+      y: {
+        beginAtZero: true,
+        max: maxY + 1,
+        ticks: {
+          stepSize: 1
+        },
+        title: {
+          display: true,
+          text: 'Frekuensi'
+        }
+      }
+    }
+  },
+  plugins: [{
+    id: 'customHistogram',
+    beforeDatasetsDraw(chart) {
+
+      const {ctx, scales: {x, y}} = chart;
+
+      ctx.save();
+      ctx.fillStyle = "rgba(72,229,236,0.8)";
+      ctx.strokeStyle = "rgba(0,90,150,1)";
+      ctx.lineWidth = 1;
+
+      dataHistogram.forEach((d) => {
+
+        const left = x.getPixelForValue(d.tepiBawah);
+        const right = x.getPixelForValue(d.tepiAtas);
+        const top = y.getPixelForValue(d.y);
+        const bottom = y.getPixelForValue(0);
+
+        ctx.beginPath();
+        ctx.rect(left, top, right - left, bottom - top);
+        ctx.fill();
+        ctx.stroke();
+
+      });
+
+      ctx.restore();
+    }
+  }]
+});
+
+}
+
+function resetAll(){
+  const table=document.getElementById("inputTable");
+  while(table.rows.length>2) table.deleteRow(1);
+  table.querySelectorAll("input").forEach(inp=>inp.value="");
+  document.getElementById("outputTable").innerHTML="";
+  if(chart){chart.destroy();chart=null;}
+}
+</script>
+</body>
+</html>
